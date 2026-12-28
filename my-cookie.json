@@ -1,3 +1,24 @@
 {
-  "cookie": "__hdnea__=st=1791305922~exp=1791327522~acl=/bpk-tv/Star_Sports_HD1_Hindi_BTS/WDVLive/*~hmac=31199c60d7c6afc32b60a66f4e2cbb79b6a366c6fcd5339fcd5d14030b8db4c2"
+  "cookies": [
+    {
+      "channel_id": "1141",
+      "channel_name": "Star Sports 2",
+      "cookie": "YOUR_COOKIE_VALUE_1"
+    },
+    {
+      "channel_id": "1142",
+      "channel_name": "Star Sports 1",
+      "cookie": "https://jiotvpllive.cdn.jio.com/bpk-tv/Star_Sports_1_BTS/WDVLive/index.mpd?__hdnea__=st=1798433970~exp=1798437570~acl=/bpk-tv/Star_Sports_1_BTS/WDVLive/*~hmac=de77dc67069a5791f33f9f23a943efa215a222742fd55b7bef2585f37a8ca6ae"
+    },
+    {
+      "channel_id": "1106",
+      "channel_name": "Star Sports 1 HD",
+      "cookie": "YOUR_COOKIE_VALUE_3"
+    },
+    {
+      "channel_id": "1108",
+      "channel_name": "Star Sports 1 Hindi HD",
+      "cookie": "YOUR_COOKIE_VALUE_4"
+    }
+  ]
 }
