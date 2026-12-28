@@ -1,713 +1,313 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>MKS SPORTS — Ten Sports HD Live</title>
-  <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg: #05070e;
-      --surface: #0c111f;
-      --surface-2: #121a2e;
-      --accent: #00e5ff;
-      --accent-blue: #3b82f6;
-      --live: #ff2a4b;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --border: rgba(255, 255, 255, 0.08);
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>TV4WAP Player</title>
 
-    * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+<script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/shaka-player/4.12.18/shaka-player.compiled.js"></script>
 
-    body {
-      font-family: 'Outfit', sans-serif;
-      background: var(--bg);
-      background-image:
-        radial-gradient(circle at 15% 0%, rgba(59, 130, 246, 0.16), transparent 40%),
-        radial-gradient(circle at 85% 10%, rgba(0, 229, 255, 0.1), transparent 35%);
-      color: var(--text);
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-    }
-
-    /* Premium Navbar */
-    .navbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 12px 18px;
-      background: rgba(5, 7, 14, 0.82);
-      backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--border);
-      position: sticky;
-      top: 0;
-      z-index: 50;
-    }
-    .brand { display: flex; align-items: center; gap: 10px; }
-    .brand-logo {
-      width: 36px; height: 36px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, #00e5ff, #2563eb);
-      display: flex; align-items: center; justify-content: center;
-      font-weight: 900; font-size: 13px; color: #040711;
-      box-shadow: 0 0 18px rgba(0, 229, 255, 0.35);
-    }
-    .brand-text { display: flex; flex-direction: column; line-height: 1.1; }
-    .brand-name { font-size: 18px; font-weight: 900; letter-spacing: 0.8px; color: #fff; }
-    .brand-sub { font-size: 10px; font-weight: 600; color: var(--accent); letter-spacing: 1.5px; text-transform: uppercase; }
-
-    .nav-tg {
-      display: inline-flex; align-items: center; gap: 6px;
-      background: linear-gradient(135deg, #229ED9, #0077b5);
-      color: #fff; text-decoration: none;
-      font-size: 12px; font-weight: 700;
-      padding: 8px 14px; border-radius: 999px;
-      box-shadow: 0 4px 16px rgba(34, 158, 217, 0.35);
-    }
-    .nav-tg svg { width: 15px; height: 15px; fill: #fff; }
-
-    /* Container */
-    .container { width: 100%; max-width: 1040px; margin: 16px auto 28px; padding: 0 14px; flex: 1; }
-
-    /* Player Frame */
-    .player-shell {
-      position: relative;
-      border-radius: 18px;
-      padding: 2px;
-      background: linear-gradient(135deg, rgba(0, 229, 255, 0.45), rgba(59, 130, 246, 0.2), rgba(255, 42, 75, 0.35));
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8), 0 0 40px rgba(37, 99, 235, 0.14);
-    }
-    .player-wrapper {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      background: #000;
-      border-radius: 16px;
-      overflow: hidden;
-      user-select: none;
-    }
-    .player-wrapper:fullscreen { border-radius: 0; width: 100vw; height: 100vh; }
-    video { width: 100%; height: 100%; background: #000; object-fit: contain; display: block; }
-
-    /* Top Bar inside Player */
-    .player-top-bar {
-      position: absolute; top: 0; left: 0; right: 0;
-      padding: 12px 14px;
-      background: linear-gradient(to bottom, rgba(0,0,0,0.8), transparent);
-      display: flex; justify-content: space-between; align-items: center;
-      z-index: 15; transition: opacity 0.3s ease;
-    }
-    .live-pill {
-      display: inline-flex; align-items: center; gap: 6px;
-      background: rgba(255, 42, 75, 0.92);
-      color: #fff; font-size: 11px; font-weight: 800;
-      padding: 4px 10px; border-radius: 999px; letter-spacing: 0.8px; cursor: pointer;
-    }
-    .live-dot { width: 7px; height: 7px; background: #fff; border-radius: 50%; animation: pulse 1.2s infinite; }
-    @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.35; transform: scale(0.75); } }
-
-    .watermark {
-      font-size: 11px; font-weight: 800; color: rgba(255, 255, 255, 0.85);
-      background: rgba(5, 7, 14, 0.55); border: 1px solid rgba(255,255,255,0.12);
-      padding: 4px 10px; border-radius: 6px; letter-spacing: 0.8px; backdrop-filter: blur(6px);
-    }
-
-    /* Toast */
-    .player-toast {
-      position: absolute; top: 50%; left: 50%;
-      transform: translate(-50%, -50%) scale(0.9);
-      background: rgba(5, 7, 14, 0.88);
-      border: 1px solid rgba(0, 229, 255, 0.45);
-      color: #fff; padding: 9px 18px; border-radius: 10px;
-      font-size: 13px; font-weight: 700; pointer-events: none;
-      opacity: 0; transition: 0.25s ease; z-index: 25; backdrop-filter: blur(8px);
-    }
-    .player-toast.show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
-
-    /* Controls */
-    .controls-bar {
-      position: absolute; bottom: 0; left: 0; right: 0;
-      padding: 26px 12px 10px;
-      background: linear-gradient(to top, rgba(0,0,0,0.92) 15%, transparent);
-      display: flex; align-items: center; justify-content: space-between;
-      gap: 8px; z-index: 20; transition: opacity 0.3s ease;
-    }
-    .controls-hidden .controls-bar,
-    .controls-hidden .player-top-bar { opacity: 0; pointer-events: none; }
-
-    .ctrl-group { display: flex; align-items: center; gap: 6px; }
-    .ctrl-btn {
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      color: #fff; height: 34px; min-width: 34px; padding: 0 9px;
-      border-radius: 8px; font-family: inherit; font-size: 12px; font-weight: 600;
-      cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
-      backdrop-filter: blur(6px); transition: 0.2s;
-    }
-    .ctrl-btn:hover { background: rgba(0, 229, 255, 0.25); border-color: var(--accent); }
-    .ctrl-btn svg { width: 17px; height: 17px; fill: currentColor; }
-    .vol-slider { width: 65px; accent-color: var(--accent); cursor: pointer; }
-
-    .menu-wrapper { position: relative; }
-    .popup-menu {
-      position: absolute; bottom: 44px; right: 0;
-      background: rgba(10, 15, 28, 0.96);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 12px; padding: 6px; min-width: 122px; max-height: 210px;
-      overflow-y: auto; display: none; flex-direction: column; gap: 3px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.75); backdrop-filter: blur(12px); z-index: 30;
-    }
-    .popup-menu.open { display: flex; }
-    .menu-item {
-      background: transparent; border: none; color: var(--text);
-      text-align: left; padding: 8px 11px; border-radius: 8px;
-      font-family: inherit; font-size: 13px; font-weight: 500; cursor: pointer;
-    }
-    .menu-item:hover { background: rgba(255, 255, 255, 0.1); }
-    .menu-item.active { background: rgba(0, 229, 255, 0.18); color: var(--accent); font-weight: 700; }
-
-    /* Quick Action Bar */
-    .action-strip {
-      display: grid; grid-template-columns: repeat(3, 1fr);
-      gap: 10px; margin-top: 14px;
-    }
-    .action-btn {
-      background: var(--surface); border: 1px solid var(--border);
-      color: var(--text); text-decoration: none;
-      padding: 11px 10px; border-radius: 12px;
-      font-family: inherit; font-size: 13px; font-weight: 600;
-      display: flex; align-items: center; justify-content: center; gap: 7px;
-      cursor: pointer; transition: 0.2s;
-    }
-    .action-btn:hover { background: var(--surface-2); border-color: rgba(0, 229, 255, 0.35); }
-    .action-btn svg { width: 16px; height: 16px; fill: var(--accent); }
-
-    /* Broadcast Info Card */
-    .channel-card {
-      margin-top: 14px;
-      background: linear-gradient(145deg, var(--surface) 0%, #090e1c 100%);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 18px;
-      display: flex; align-items: center; justify-content: space-between;
-      flex-wrap: wrap; gap: 14px;
-    }
-    .channel-left { display: flex; align-items: center; gap: 14px; }
-    .channel-icon {
-      width: 50px; height: 50px; border-radius: 14px;
-      background: linear-gradient(135deg, #1d4ed8, #0ea5e9);
-      display: flex; align-items: center; justify-content: center;
-      font-weight: 900; font-size: 16px; color: #fff;
-      box-shadow: 0 8px 20px rgba(14, 165, 233, 0.3);
-      flex-shrink: 0;
-    }
-    .channel-title { font-size: 19px; font-weight: 800; color: #fff; }
-    .channel-meta { font-size: 13px; color: var(--muted); margin-top: 3px; display: flex; align-items: center; gap: 8px; }
-    .hd-badge {
-      background: rgba(0, 229, 255, 0.14); color: var(--accent);
-      border: 1px solid rgba(0, 229, 255, 0.3);
-      font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 5px;
-    }
-
-    /* Telegram Promo Banner */
-    .tg-banner {
-      margin-top: 14px;
-      background: linear-gradient(135deg, rgba(34, 158, 217, 0.16), rgba(37, 99, 235, 0.12));
-      border: 1px solid rgba(34, 158, 217, 0.32);
-      border-radius: 16px;
-      padding: 16px 18px;
-      display: flex; align-items: center; justify-content: space-between;
-      flex-wrap: wrap; gap: 12px;
-    }
-    .tg-banner-text h3 { font-size: 16px; font-weight: 800; color: #fff; }
-    .tg-banner-text p { font-size: 13px; color: #cbd5e1; margin-top: 2px; }
-    .tg-banner-btn {
-      background: linear-gradient(135deg, #229ED9, #0088cc);
-      color: #fff; text-decoration: none;
-      font-size: 13px; font-weight: 700;
-      padding: 10px 18px; border-radius: 10px;
-      box-shadow: 0 6px 18px rgba(34, 158, 217, 0.35);
-    }
-
-    /* Footer & Disclaimer */
-    .site-footer {
-      background: #04060c;
-      border-top: 1px solid var(--border);
-      padding: 24px 16px 28px;
-      margin-top: auto;
-    }
-    .footer-inner { max-width: 1040px; margin: 0 auto; text-align: center; }
-    .disclaimer-box {
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px 16px;
-      margin-bottom: 16px;
-      text-align: left;
-    }
-    .disclaimer-title {
-      font-size: 12px; font-weight: 800; color: var(--accent);
-      text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px;
-    }
-    .disclaimer-text { font-size: 12px; color: var(--muted); line-height: 1.6; }
-    .footer-copy { font-size: 13px; color: #64748b; font-weight: 500; }
-    .footer-copy span { color: #e2e8f0; font-weight: 700; }
-
-    /* Telegram Modal */
-    .modal-overlay {
-      position: fixed; inset: 0;
-      background: rgba(3, 5, 12, 0.88);
-      backdrop-filter: blur(12px);
-      display: flex; align-items: center; justify-content: center;
-      padding: 18px; z-index: 999; transition: opacity 0.3s ease;
-    }
-    .modal-overlay.hidden { opacity: 0; pointer-events: none; }
-    .modal-box {
-      width: 100%; max-width: 390px;
-      background: linear-gradient(160deg, #111b33 0%, #070b16 100%);
-      border: 1px solid rgba(0, 229, 255, 0.3);
-      border-radius: 22px; padding: 28px 22px; text-align: center;
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8);
-    }
-    .modal-icon {
-      width: 62px; height: 62px; margin: 0 auto 14px; border-radius: 50%;
-      background: linear-gradient(135deg, #229ED9, #0088cc);
-      display: flex; align-items: center; justify-content: center;
-      box-shadow: 0 10px 25px rgba(34, 158, 217, 0.45);
-    }
-    .modal-icon svg { width: 30px; height: 30px; fill: #fff; }
-    .modal-title { font-size: 22px; font-weight: 800; margin-bottom: 8px; }
-    .modal-desc { font-size: 13.5px; color: var(--muted); line-height: 1.5; margin-bottom: 20px; }
-    .modal-btn-join {
-      display: block; width: 100%;
-      background: linear-gradient(135deg, #229ED9, #0088cc);
-      color: #fff; text-decoration: none; font-size: 15px; font-weight: 700;
-      padding: 13px; border-radius: 12px; margin-bottom: 10px;
-    }
-    .modal-btn-continue {
-      width: 100%; background: rgba(255, 255, 255, 0.08);
-      border: 1px solid var(--border); color: #e2e8f0;
-      font-family: inherit; font-size: 14px; font-weight: 600;
-      padding: 12px; border-radius: 12px; cursor: pointer;
-    }
-
-    @media (max-width: 600px) {
-      .vol-slider { display: none; }
-      .ctrl-btn { height: 31px; min-width: 31px; padding: 0 7px; font-size: 11px; }
-      .action-btn { font-size: 12px; padding: 10px 6px; }
-      .channel-title { font-size: 17px; }
-    }
-  </style>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+ background:#09090d;color:white;
+ font-family:Arial,sans-serif;
+ padding-bottom:25px
+}
+header{
+ background:#15151d;padding:15px;
+ border-bottom:1px solid #292933;
+ position:sticky;top:0;z-index:5
+}
+header b{color:#00d477;font-size:20px}
+#count{float:right;color:#aaa;font-size:12px}
+input{
+ width:100%;margin-top:12px;padding:12px;
+ border-radius:7px;border:1px solid #333;
+ background:#20202a;color:white;outline:none
+}
+#playerBox{
+ background:#000;width:100%;
+ position:relative
+}
+video{
+ width:100%;aspect-ratio:16/9;
+ display:block;background:#000
+}
+#status{
+ padding:9px;text-align:center;
+ color:#aaa;font-size:12px;background:#14141b
+}
+#channels{padding:8px}
+.channel{
+ display:flex;align-items:center;
+ justify-content:space-between;gap:10px;
+ padding:12px;margin:6px 0;
+ background:#17171e;border:1px solid #292933;
+ border-radius:7px
+}
+.name{
+ font-size:13px;font-weight:bold;
+ overflow:hidden;text-overflow:ellipsis;
+ white-space:nowrap;flex:1
+}
+button{
+ border:0;border-radius:5px;
+ background:#00d477;color:#000;
+ font-weight:bold;padding:10px 15px;
+ cursor:pointer
+}
+button:disabled{opacity:.5}
+.active{border-color:#00d477}
+</style>
 </head>
-
-
-
-
 
 <body>
 
-  <!-- Telegram Popup -->
-  <div class="modal-overlay" id="tgModal">
-    <div class="modal-box">
-      <div class="modal-icon">
-        <svg viewBox="0 0 24 24"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>
-      </div>
-      <div class="modal-title">Join MKS SPORTS</div>
-      <p class="modal-desc">
-        Live match links, instant backup streams aur latest sports updates ke liye humara official Telegram channel join karein.
-      </p>
-      <a href="https://t.me/MKSsports_3" target="_blank" rel="noopener" class="modal-btn-join">
-        Join Telegram Channel
-      </a>
-      <button class="modal-btn-continue" id="closeModalBtn">
-        Already Joined — Watch Live
-      </button>
-    </div>
-  </div>
+<header>
+ <b>TV4WAP</b>
+ <span id="count">Loading...</span>
+ <input id="search" placeholder="Search channel name / ID...">
+</header>
 
-  <!-- Navbar -->
-  <header class="navbar">
-    <div class="brand">
-      <div class="brand-logo">MKS</div>
-      <div class="brand-text">
-        <span class="brand-name">MKS SPORTS</span>
-        <span class="brand-sub">Live Sports Network</span>
-      </div>
-    </div>
-    <a href="https://t.me/MKSsports_3" target="_blank" rel="noopener" class="nav-tg">
-      <svg viewBox="0 0 24 24"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>
-      Telegram
-    </a>
-  </header>
+<div id="playerBox">
+ <video id="video" controls playsinline
+        webkit-playsinline></video>
+</div>
 
-  <!-- Main Content -->
-  <main class="container">
-    <div class="player-shell">
-      <div class="player-wrapper" id="playerWrapper">
-        <video id="video" playsinline autoplay muted></video>
+<div id="status">Loading channels...</div>
+<div id="channels"></div>
 
-        <div class="player-top-bar">
-          <div class="live-pill" id="liveSyncBtn" title="Sync to Live">
-            <span class="live-dot"></span> LIVE
-          </div>
-          <div class="watermark">MKS SPORTS</div>
-        </div>
+<script>
+const M="https://raw.githubusercontent.com/Tvwap/links/refs/heads/main/Tv4wap";
+const P="";
+const video=document.getElementById("video");
+const list=document.getElementById("channels");
+const status=document.getElementById("status");
+const count=document.getElementById("count");
+const search=document.getElementById("search");
 
-        <div class="player-toast" id="playerToast">Fit Mode</div>
+let A=[];
+let hls=null;
+let shakaPlayer=null;
+let active=-1;
 
-        <div class="controls-bar" id="controlsBar">
-          <div class="ctrl-group">
-            <button class="ctrl-btn" id="playPauseBtn" title="Play / Pause">
-              <svg id="playIcon" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
-            </button>
-            <button class="ctrl-btn" id="muteBtn" title="Mute / Unmute">
-              <svg id="volIcon" viewBox="0 0 24 24"><path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/></svg>
-            </button>
-            <input type="range" id="volSlider" class="vol-slider" min="0" max="1" step="0.05" value="1" />
-          </div>
+const fetchText=async url=>{
+ if(!url)return "";
+ for(const u of [url,P+url]){
+  try{
+   const r=await fetch(u);
+   if(r.ok){
+    const t=await r.text();
+    if(t && !t.trimStart().startsWith("<"))
+      return t;
+   }
+  }catch(e){}
+ }
+ return "";
+};
 
-          <div class="ctrl-group">
-            <div class="menu-wrapper">
-              <button class="ctrl-btn" id="speedBtn">1x</button>
-              <div class="popup-menu" id="speedMenu">
-                <button class="menu-item" data-speed="0.5">0.5x</button>
-                <button class="menu-item" data-speed="0.75">0.75x</button>
-                <button class="menu-item" data-speed="0.9">0.9x</button>
-                <button class="menu-item active" data-speed="1">1x</button>
-                <button class="menu-item" data-speed="1.25">1.25x</button>
-                <button class="menu-item" data-speed="1.5">1.5x</button>
-                <button class="menu-item" data-speed="2">2x</button>
-              </div>
-            </div>
+function normalizeKey(a,b){
+ a=String(a||"").replace(/[^a-f0-9]/gi,"").toLowerCase();
+ b=String(b||"").replace(/[^a-f0-9]/gi,"").toLowerCase();
+ return a.length===32 && b.length===32 ? a+":"+b : "";
+}
 
-            <div class="menu-wrapper">
-              <button class="ctrl-btn" id="qualityBtn">Auto</button>
-              <div class="popup-menu" id="qualityMenu">
-                <button class="menu-item active" data-level="-1">Auto</button>
-              </div>
-            </div>
+function getKeys(o){
+ let keys=[];
+ const add=(a,b)=>{
+  const k=normalizeKey(a,b);
+  if(k&&!keys.includes(k))keys.push(k);
+ };
+ [o.keys,o.sonuxs].forEach(arr=>{
+  if(Array.isArray(arr))arr.forEach(e=>{
+   if(typeof e==="string")add(...e.split(":"));
+   else if(e)add(e.key_id||e.keyId||e.kid,e.key||e.k);
+  });
+ });
+ if(o.clearKeys){
+  Object.keys(o.clearKeys).forEach(k=>add(k,o.clearKeys[k]));
+ }
+ add(o.key_id||o.keyId||o.kid,o.key||o.k);
+ return keys;
+}
 
-            <button class="ctrl-btn" id="aspectBtn" title="Screen Fit">Fit</button>
+function render(){
+ const q=search.value.toLowerCase().trim();
+ const filtered=A.filter(x=>
+  x.n.toLowerCase().includes(q)||
+  x.i.toLowerCase().includes(q)
+ );
+ count.textContent=filtered.length+" Channels";
+ list.innerHTML="";
 
-            <button class="ctrl-btn" id="fullscreenBtn" title="Fullscreen">
-              <svg viewBox="0 0 24 24"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg>
-            </button>
-          </div>
-        </div>
-      </div>
-    </div>
+ filtered.forEach(x=>{
+  const index=A.indexOf(x);
+  const div=document.createElement("div");
+  div.className="channel"+(index===active?" active":"");
 
-    <!-- Quick Action Buttons -->
-    <div class="action-strip">
-      <button class="action-btn" id="reloadBtn">
-        <svg viewBox="0 0 24 24"><path d="M17.65 6.35A7.958 7.958 0 0012 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08A5.99 5.99 0 0112 18c-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg>
-        Reload
-      </button>
-      <button class="action-btn" id="shareBtn">
-        <svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"/></svg>
-        Share
-      </button>
-      <a href="https://t.me/MKSsports_3" target="_blank" rel="noopener" class="action-btn">
-        <svg viewBox="0 0 24 24"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>
-        Updates
-      </a>
-    </div>
+  const name=document.createElement("div");
+  name.className="name";
+  name.textContent=x.n;
 
-    <!-- Channel Card -->
-    <section class="channel-card">
-      <div class="channel-left">
-        <div class="channel-icon">TEN</div>
-        <div>
-          <div class="channel-title">Ten Sports HD</div>
-          <div class="channel-meta">
-            <span class="hd-badge">LIVE HD</span>
-            <span>Official Broadcast Feed</span>
-          </div>
-        </div>
-      </div>
-    </section>
+  const btn=document.createElement("button");
+  btn.textContent="▶ PLAY";
+  btn.onclick=()=>playChannel(index);
 
-    <!-- Telegram Community Banner -->
-    <section class="tg-banner">
-      <div class="tg-banner-text">
-        <h3>Never Miss a Match!</h3>
-        <p>Join @MKSsports_3 for daily live links &amp; backup channels.</p>
-      </div>
-      <a href="https://t.me/MKSsports_3" target="_blank" rel="noopener" class="tg-banner-btn">
-        Join Now
-      </a>
-    </section>
-  </main>
+  div.append(name,btn);
+  list.appendChild(div);
+ });
+}
 
-  <!-- Disclaimer & Footer -->
-  <footer class="site-footer">
-    <div class="footer-inner">
-      <div class="disclaimer-box">
-        <div class="disclaimer-title">Disclaimer / DMCA</div>
-        <p class="disclaimer-text">
-          MKS SPORTS does not host, upload, or store any video or live stream files on its own servers. All streams embedded on this website are sourced from publicly available third-party links on the internet. If you are a copyright owner and have any concerns regarding content, please contact the respective stream host directly for removal.
-        </p>
-      </div>
-      <p class="footer-copy">
-        &copy; 2026 <span>MKS SPORTS</span>. All Rights Reserved.
-      </p>
-    </div>
-  </footer>
+function destroyPlayer(){
+ if(hls){hls.destroy();hls=null}
+ if(shakaPlayer){
+  shakaPlayer.destroy();
+  shakaPlayer=null;
+ }
+ video.pause();
+ video.removeAttribute("src");
+ video.load();
+}
 
+async function playChannel(index){
+ const x=A[index];
+ if(!x)return;
 
+ active=index;
+ render();
+ destroyPlayer();
 
+ status.textContent="Loading: "+x.n;
 
-  <script>
-    const STREAM_URL = "https://live.msnetworks.net/ten-sports/master.m3u8";
+ try{
+  const url=x.u;
 
-    const video = document.getElementById("video");
-    const playerWrapper = document.getElementById("playerWrapper");
-    const playPauseBtn = document.getElementById("playPauseBtn");
-    const playIcon = document.getElementById("playIcon");
-    const muteBtn = document.getElementById("muteBtn");
-    const volIcon = document.getElementById("volIcon");
-    const volSlider = document.getElementById("volSlider");
-    const speedBtn = document.getElementById("speedBtn");
-    const speedMenu = document.getElementById("speedMenu");
-    const qualityBtn = document.getElementById("qualityBtn");
-    const qualityMenu = document.getElementById("qualityMenu");
-    const aspectBtn = document.getElementById("aspectBtn");
-    const fullscreenBtn = document.getElementById("fullscreenBtn");
-    const liveSyncBtn = document.getElementById("liveSyncBtn");
-    const reloadBtn = document.getElementById("reloadBtn");
-    const shareBtn = document.getElementById("shareBtn");
-    const playerToast = document.getElementById("playerToast");
-    const tgModal = document.getElementById("tgModal");
-    const closeModalBtn = document.getElementById("closeModalBtn");
+  // ClearKey DRM configuration for Shaka
+  const drmKeys={};
+  x.k.forEach(k=>{
+   const p=k.split(":");
+   if(p.length===2)drmKeys[p[0]]=p[1];
+  });
 
-    let hls = null;
-    let controlsTimer = null;
-    let toastTimer = null;
+  if(url.toLowerCase().includes(".mpd")){
+   if(!window.shaka){
+    throw new Error("Shaka Player unavailable");
+   }
 
-    const aspectModes = [
-      { label: "Fit", fit: "contain" },
-      { label: "Fill", fit: "cover" },
-      { label: "Stretch", fit: "fill" }
-    ];
-    let currentAspect = 0;
+   shaka.polyfill.installAll();
 
-    function showToast(text) {
-      playerToast.textContent = text;
-      playerToast.classList.add("show");
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => playerToast.classList.remove("show"), 1300);
+   if(!shaka.Player.isBrowserSupported()){
+    throw new Error("Browser does not support DASH");
+   }
+
+   shakaPlayer=new shaka.Player(video);
+
+   if(Object.keys(drmKeys).length){
+    shakaPlayer.configure({
+     drm:{clearKeys:drmKeys}
+    });
+   }
+
+   await shakaPlayer.load(url);
+
+  }else if(url.toLowerCase().includes(".m3u8")){
+   if(Hls.isSupported()){
+    hls=new Hls();
+    hls.loadSource(url);
+    hls.attachMedia(video);
+    await new Promise((resolve,reject)=>{
+     hls.on(Hls.Events.MANIFEST_PARSED,resolve);
+     hls.on(Hls.Events.ERROR,(event,data)=>{
+      if(data.fatal)reject(
+       new Error(data.details||"HLS playback error")
+      );
+     });
+    });
+   }else if(video.canPlayType("application/vnd.apple.mpegurl")){
+    video.src=url;
+   }else{
+    throw new Error("HLS not supported");
+   }
+  }else{
+   video.src=url;
+  }
+
+  await video.play();
+  status.textContent="Now Playing: "+x.n;
+
+ }catch(e){
+  status.textContent="Playback failed: "+e.message;
+  console.error(e);
+ }
+}
+
+async function loadChannels(){
+ try{
+  status.textContent="Loading JSON...";
+
+  const master=JSON.parse(await fetchText(M)||"{}");
+  const data=await fetchText(master.mb||"");
+
+  // Find HDNEA token in backup JSON files
+  // Kept separate from stream playback.
+  if(data.includes("#EXTINF")){
+   data.split("#EXTINF").slice(1).forEach((z,i)=>{
+    const u=z.match(/https?:\/\/[^\s|]+(?:\.mpd|\.m3u8)[^\s|]*/i);
+    const km=z.match(/license_key=([a-f0-9:,]+)/i);
+    const keys=[];
+
+    if(km)km[1].split(",").forEach(y=>{
+     const k=normalizeKey(...y.split(":"));
+     if(k&&!keys.includes(k))keys.push(k);
+    });
+
+    if(u){
+     A.push({
+      i:(z.match(/tvg-id="([^"]+)"/i)||[])[1]||String(i),
+      n:z.split("\n")[0].split(",").pop().trim(),
+      u:u[0],
+      k:keys
+     });
     }
+   });
+  }else{
+   let json;
+   try{json=JSON.parse(data)}catch{json=[]}
 
-    function initPlayer() {
-      if (hls) { hls.destroy(); hls = null; }
-      if (Hls.isSupported()) {
-        hls = new Hls({
-          enableWorker: true,
-          lowLatencyMode: false,
-          liveSyncDurationCount: 4,
-          liveMaxLatencyDurationCount: 10,
-          maxBufferLength: 30,
-          maxMaxBufferLength: 60,
-          maxBufferHole: 0.5,
-          highBufferWatchdogPeriod: 2,
-          nudgeOffset: 0.2,
-          nudgeMaxRetry: 5,
-          fragLoadingTimeOut: 20000,
-          manifestLoadingTimeOut: 15000,
-          startLevel: -1
-        });
+   const channels=Array.isArray(json)?
+    json:json.channels||json.data||[];
 
-        hls.loadSource(STREAM_URL);
-        hls.attachMedia(video);
-
-        hls.on(Hls.Events.MANIFEST_PARSED, () => {
-          buildQualityMenu(hls.levels);
-          video.play().catch(() => {});
-        });
-
-        hls.on(Hls.Events.ERROR, (event, data) => {
-          if (data.fatal) {
-            if (data.type === Hls.ErrorTypes.NETWORK_ERROR) hls.startLoad();
-            else if (data.type === Hls.ErrorTypes.MEDIA_ERROR) hls.recoverMediaError();
-            else setTimeout(initPlayer, 2000);
-          }
-        });
-      } else if (video.canPlayType("application/vnd.apple.mpegurl")) {
-        video.src = STREAM_URL;
-        video.play().catch(() => {});
-      }
+   channels.forEach(o=>{
+    const u=o.stream_url||o.url||o.link||o.final_url;
+    if(u){
+     A.push({
+      i:String(o.id||""),
+      n:o.name||o.title||String(o.id||"Unknown"),
+      u:u,
+      k:getKeys(o)
+     });
     }
+   });
+  }
 
-    function buildQualityMenu(levels) {
-      qualityMenu.innerHTML = "";
-      const autoBtn = document.createElement("button");
-      autoBtn.className = "menu-item active";
-      autoBtn.textContent = "Auto";
-      autoBtn.dataset.level = "-1";
-      qualityMenu.appendChild(autoBtn);
+  render();
+  status.textContent=A.length?
+   "Select a channel to play":
+   "No channels found. Check JSON source.";
 
-      const seen = new Set();
-      levels
-        .map((lvl, idx) => ({ height: lvl.height || 0, index: idx }))
-        .filter(item => item.height >= 240 && item.height <= 1080)
-        .sort((a, b) => b.height - a.height)
-        .forEach(item => {
-          if (seen.has(item.height)) return;
-          seen.add(item.height);
-          const btn = document.createElement("button");
-          btn.className = "menu-item";
-          btn.textContent = item.height + "p" + (item.height >= 720 ? " HD" : "");
-          btn.dataset.level = item.index;
-          qualityMenu.appendChild(btn);
-        });
-    }
+ }catch(e){
+  status.textContent="Loading error: "+e.message;
+  console.error(e);
+ }
+}
 
-    closeModalBtn.addEventListener("click", () => {
-      tgModal.classList.add("hidden");
-      video.muted = false;
-      updateMuteIcon();
-      video.play().catch(() => {});
-    });
+search.addEventListener("input",render);
 
-    playPauseBtn.addEventListener("click", (e) => {
-      e.stopPropagation();
-      video.paused ? video.play() : video.pause();
-    });
-
-    video.addEventListener("play", () => {
-      playIcon.innerHTML = '<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>';
-    });
-    video.addEventListener("pause", () => {
-      playIcon.innerHTML = '<path d="M8 5v14l11-7z"/>';
-    });
-
-    function updateMuteIcon() {
-      volIcon.innerHTML = (video.muted || video.volume === 0)
-        ? '<path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/>'
-        : '<path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>';
-    }
-
-    muteBtn.addEventListener("click", (e) => {
-      e.stopPropagation();
-      video.muted = !video.muted;
-      if (!video.muted && video.volume === 0) video.volume = 1;
-      volSlider.value = video.muted ? 0 : video.volume;
-      updateMuteIcon();
-    });
-
-    volSlider.addEventListener("input", (e) => {
-      e.stopPropagation();
-      video.volume = e.target.value;
-      video.muted = video.volume === 0;
-      updateMuteIcon();
-    });
-
-    qualityBtn.addEventListener("click", (e) => {
-      e.stopPropagation();
-      speedMenu.classList.remove("open");
-      qualityMenu.classList.toggle("open");
-    });
-
-    qualityMenu.addEventListener("click", (e) => {
-      e.stopPropagation();
-      const item = e.target.closest(".menu-item");
-      if (!item || !hls) return;
-      const level = parseInt(item.dataset.level, 10);
-      hls.currentLevel = level;
-      qualityMenu.querySelectorAll(".menu-item").forEach(el => el.classList.remove("active"));
-      item.classList.add("active");
-      qualityBtn.textContent = level === -1 ? "Auto" : item.textContent.replace(" HD", "");
-      qualityMenu.classList.remove("open");
-      showToast("Quality: " + item.textContent);
-    });
-
-    speedBtn.addEventListener("click", (e) => {
-      e.stopPropagation();
-      qualityMenu.classList.remove("open");
-      speedMenu.classList.toggle("open");
-    });
-
-    speedMenu.addEventListener("click", (e) => {
-      e.stopPropagation();
-      const item = e.target.closest(".menu-item");
-      if (!item) return;
-      const spd = parseFloat(item.dataset.speed);
-      video.playbackRate = spd;
-      speedMenu.querySelectorAll(".menu-item").forEach(el => el.classList.remove("active"));
-      item.classList.add("active");
-      speedBtn.textContent = spd + "x";
-      speedMenu.classList.remove("open");
-      showToast("Speed: " + spd + "x");
-    });
-
-    aspectBtn.addEventListener("click", (e) => {
-      e.stopPropagation();
-      currentAspect = (currentAspect + 1) % aspectModes.length;
-      const mode = aspectModes[currentAspect];
-      video.style.objectFit = mode.fit;
-      aspectBtn.textContent = mode.label;
-      showToast("Screen: " + mode.label);
-    });
-
-    liveSyncBtn.addEventListener("click", (e) => {
-      e.stopPropagation();
-      if (hls && hls.liveSyncPosition) {
-        video.currentTime = hls.liveSyncPosition;
-        video.play();
-        showToast("Synced to Live");
-      }
-    });
-
-    reloadBtn.addEventListener("click", () => {
-      initPlayer();
-      showToast("Reloading Stream...");
-    });
-
-    shareBtn.addEventListener("click", async () => {
-      if (navigator.share) {
-        try {
-          await navigator.share({ title: "MKS SPORTS — Ten Sports HD Live", url: window.location.href });
-        } catch {}
-      } else {
-        navigator.clipboard.writeText(window.location.href);
-        showToast("Link Copied!");
-      }
-    });
-
-    fullscreenBtn.addEventListener("click", (e) => {
-      e.stopPropagation();
-      if (!document.fullscreenElement) {
-        if (playerWrapper.requestFullscreen) playerWrapper.requestFullscreen();
-        else if (video.webkitEnterFullscreen) video.webkitEnterFullscreen();
-      } else {
-        document.exitFullscreen();
-      }
-    });
-
-    function resetControlsTimer() {
-      playerWrapper.classList.remove("controls-hidden");
-      clearTimeout(controlsTimer);
-      controlsTimer = setTimeout(() => {
-        if (!video.paused && !qualityMenu.classList.contains("open") && !speedMenu.classList.contains("open")) {
-          playerWrapper.classList.add("controls-hidden");
-        }
-      }, 3500);
-    }
-
-    playerWrapper.addEventListener("mousemove", resetControlsTimer);
-    playerWrapper.addEventListener("touchstart", resetControlsTimer, { passive: true });
-    playerWrapper.addEventListener("click", () => {
-      qualityMenu.classList.remove("open");
-      speedMenu.classList.remove("open");
-      resetControlsTimer();
-    });
-
-    initPlayer();
-    resetControlsTimer();
-  </script>
+loadChannels();
+</script>
 </body>
 </html>
