@@ -6,117 +6,43 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <title>MKS SPORTS | Stream Details</title>
-
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{
- background:#080b10;color:#fff;
- font-family:Arial,sans-serif;
- padding-bottom:30px
-}
-header{
- background:#111823;
- padding:17px 14px;
- border-bottom:2px solid #00d477;
- position:sticky;top:0;z-index:10
-}
-.brand{
- color:#00d477;font-size:24px;
- font-weight:900;letter-spacing:1.5px
-}
-.sub{font-size:10px;color:#aaa;margin-top:4px}
-#count{float:right;font-size:11px;color:#aaa}
-input{
- width:100%;margin-top:14px;padding:13px;
- background:#1a2330;border:1px solid #344151;
- color:white;border-radius:7px;outline:none
-}
-.section{
- padding:17px 13px 8px;
- color:#00d477;font-size:12px;
- font-weight:bold;letter-spacing:1px
-}
-.channel{
- background:#141c27;
- border:1px solid #273442;
- border-radius:8px;
- margin:8px 10px;padding:13px;
- display:flex;align-items:center;
- justify-content:space-between;gap:10px
-}
-.channelName{
- font-size:13px;font-weight:bold;
- overflow:hidden;text-overflow:ellipsis;
- white-space:nowrap;flex:1
-}
-button{
- background:#00d477;color:#00150b;
- border:0;border-radius:5px;
- padding:10px 12px;
- font-size:10px;font-weight:bold;
- cursor:pointer;flex-shrink:0
-}
-button:active{opacity:.7}
-#details{
- display:none;
- margin:12px 10px;
- padding:15px;
- border:1px solid #00d477;
- border-radius:9px;
- background:#111923
-}
-#details h3{
- color:#00d477;font-size:16px;
- margin-bottom:5px
-}
-#channelTitle{
- color:#aaa;font-size:11px;
- margin-bottom:15px
-}
-.field{margin:14px 0}
-.field label{
- display:block;color:#9ba9b9;
- font-size:10px;font-weight:bold;
- margin-bottom:6px;letter-spacing:.5px
-}
-.value{
- background:#080e16;
- border:1px solid #263443;
- padding:11px;border-radius:5px;
- font-size:11px;overflow-wrap:anywhere;
- line-height:1.6;color:#fff;
- white-space:pre-wrap
-}
-.actions{
- display:flex;gap:7px;margin-top:6px
-}
-.secondary{
- background:#263747;color:white;
- padding:8px 12px
-}
-#message{
- padding:15px;text-align:center;
- color:#aaa;font-size:12px
-}
-.close{
- float:right;background:#293847;color:white
-}
-footer{
- text-align:center;padding:25px 10px;
- border-top:1px solid #26313d;
- margin-top:20px;color:#788493;font-size:11px
-}
-footer strong{color:#00d477;font-size:19px}
+body{background:#080b10;color:#fff;font-family:Arial,sans-serif;padding-bottom:30px}
+header{background:#111823;padding:17px 14px;border-bottom:2px solid #00d477;position:sticky;top:0;z-index:5}
+.brand{color:#00d477;font-size:25px;font-weight:900;letter-spacing:1px}
+.sub{font-size:11px;color:#aaa;margin-top:5px}
+#count{float:right;color:#aaa;font-size:12px}
+input{width:100%;margin-top:14px;padding:13px;background:#1a2330;border:1px solid #344151;color:white;border-radius:7px;outline:none}
+.section{padding:17px 13px 8px;color:#00d477;font-size:13px;font-weight:bold}
+.channel{background:#141c27;border:1px solid #273442;border-radius:9px;margin:8px 10px;padding:13px;display:flex;align-items:center;gap:10px}
+.channelName{flex:1;font-size:14px;font-weight:bold;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+button{background:#00d477;color:#00150b;border:0;border-radius:6px;padding:11px 13px;font-size:11px;font-weight:bold;cursor:pointer}
+#details{display:none;margin:12px 10px;padding:16px;background:#111b24;border:2px solid #00b96b;border-radius:16px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px;gap:8px}
+.top h2{color:#00d477;font-size:23px}
+.top p{color:#9daab6;margin-top:6px;font-size:13px}
+.close,.secondary{background:#293b4b;color:white}
+.close{font-size:12px}
+.field{margin:18px 0}
+.field label{display:block;color:#aab6c2;font-size:12px;font-weight:bold;margin-bottom:8px}
+.value{background:#071019;border:1px solid #293947;padding:14px;border-radius:8px;font-size:13px;line-height:1.7;overflow-wrap:anywhere;white-space:pre-wrap;min-height:48px}
+.actions{display:flex;gap:9px;margin-top:8px}
+.secondary{padding:10px 15px}
+.pair{border:1px solid #293947;border-radius:8px;padding:10px;margin:10px 0;background:#0d151e}
+.pair-title{color:#00d477;font-size:12px;font-weight:bold;margin-bottom:8px}
+#message{text-align:center;padding:15px;color:#aaa;font-size:12px}
+footer{text-align:center;padding:24px;color:#778493;font-size:11px;border-top:1px solid #273442;margin-top:20px}
+footer strong{font-size:20px;color:#00d477}
 </style>
 </head>
-
 <body>
 
 <header>
- <span id="count">0 CHANNELS</span>
- <div class="brand">MKS SPORTS</div>
- <div class="sub">OFFICIAL STREAM DETAILS PANEL</div>
- <input id="search" placeholder="Search channel name / ID...">
+<span id="count">0 CHANNELS</span>
+<div class="brand">MKS SPORTS</div>
+<div class="sub">OFFICIAL STREAM DETAILS PANEL</div>
+<input id="search" placeholder="Search channel name / ID...">
 </header>
 
 <div class="section">AVAILABLE CHANNELS</div>
@@ -124,46 +50,38 @@ footer strong{color:#00d477;font-size:19px}
 <div id="message">Loading channels...</div>
 
 <div id="details">
- <button class="close" onclick="closeDetails()">CLOSE ✕</button>
- <h3>MKS SPORTS</h3>
- <div id="channelTitle"></div>
- <div id="fields"></div>
+<div class="top">
+<div>
+<h2>MKS SPORTS</h2>
+<p id="channelTitle"></p>
+</div>
+<button class="close" onclick="closeDetails()">CLOSE ✕</button>
+</div>
+<div id="fields"></div>
 </div>
 
 <footer>
- <strong>MKS SPORTS</strong>
- <p style="margin-top:7px">SPORTS • CRICKET • ANALYSIS</p>
- <p style="margin-top:6px">Owner: Manas</p>
- <p style="margin-top:10px">Official MKS SPORTS Panel</p>
+<strong>MKS SPORTS</strong>
+<p style="margin-top:7px">SPORTS • CRICKET • ANALYSIS</p>
+<p style="margin-top:6px">Owner: Manas</p>
 </footer>
 
 <script>
-const MASTER =
-"https://raw.githubusercontent.com/Tvwap/links/refs/heads/main/Tv4wap";
+const MASTER="https://raw.githubusercontent.com/Tvwap/links/refs/heads/main/Tv4wap";
 
-const channelsBox=document.getElementById("channels");
-const details=document.getElementById("details");
-const fields=document.getElementById("fields");
-const message=document.getElementById("message");
-const search=document.getElementById("search");
+const $=id=>document.getElementById(id);
+let A=[],backupUrls=[],current=null,tokenTimer=null;
+let liveToken="";
 
-let A=[];
-let COOKIE="";
-let TOKEN="";
-let UA="";
-let REFERER="";
-
-const fetchText=async url=>{
+async function fetchText(url){
  if(!url)return "";
  try{
-  const r=await fetch(url);
+  const r=await fetch(url,{cache:"no-store"});
   if(!r.ok)return "";
   const t=await r.text();
-  return t.trimStart().startsWith("<")?"":t;
- }catch(e){
-  return "";
- }
-};
+  return t.trim().startsWith("<")?"":t;
+ }catch(e){return ""}
+}
 
 function normalizeKey(a,b){
  a=String(a||"").replace(/[^a-f0-9]/gi,"").toLowerCase();
@@ -172,32 +90,21 @@ function normalizeKey(a,b){
 }
 
 function getKeys(o){
- let keys=[];
+ let out=[];
  const add=(a,b)=>{
   const k=normalizeKey(a,b);
-  if(k&&!keys.includes(k))keys.push(k);
+  if(k&&!out.includes(k))out.push(k);
  };
-
  [o.keys,o.sonuxs].forEach(arr=>{
-  if(Array.isArray(arr)){
-   arr.forEach(e=>{
-    if(typeof e==="string")add(...e.split(":"));
-    else if(e)add(
-     e.key_id||e.keyId||e.kid,
-     e.key||e.k
-    );
-   });
-  }
- });
-
- if(o.clearKeys){
-  Object.keys(o.clearKeys).forEach(k=>{
-   add(k,o.clearKeys[k]);
+  if(Array.isArray(arr))arr.forEach(e=>{
+   if(typeof e==="string")add(...e.split(":"));
+   else if(e)add(e.key_id||e.keyId||e.kid,e.key||e.k);
   });
- }
-
+ });
+ if(o.clearKeys)
+  Object.keys(o.clearKeys).forEach(k=>add(k,o.clearKeys[k]));
  add(o.key_id||o.keyId||o.kid,o.key||o.k);
- return keys;
+ return out;
 }
 
 function addField(label,value,secret=false){
@@ -211,9 +118,8 @@ function addField(label,value,secret=false){
  val.className="value";
 
  const actual=String(value||"Not available");
- let revealed=!secret||actual==="Not available";
-
- val.textContent=revealed?actual:"••••••••••••••";
+ let visible=!secret||actual==="Not available";
+ val.textContent=visible?actual:"••••••••••••••";
 
  const actions=document.createElement("div");
  actions.className="actions";
@@ -222,186 +128,276 @@ function addField(label,value,secret=false){
   const reveal=document.createElement("button");
   reveal.className="secondary";
   reveal.textContent="REVEAL";
-
   reveal.onclick=()=>{
-   revealed=!revealed;
-   val.textContent=revealed?actual:"••••••••••••••";
-   reveal.textContent=revealed?"HIDE":"REVEAL";
+   visible=!visible;
+   val.textContent=visible?actual:"••••••••••••••";
+   reveal.textContent=visible?"HIDE":"REVEAL";
   };
-
-  actions.appendChild(reveal);
+  actions.append(reveal);
  }
 
  if(actual!=="Not available"){
   const copy=document.createElement("button");
   copy.className="secondary";
   copy.textContent="COPY";
-
   copy.onclick=async()=>{
    try{
     await navigator.clipboard.writeText(actual);
     copy.textContent="COPIED ✓";
-   }catch(e){
-    copy.textContent="COPY FAILED";
-   }
-   setTimeout(()=>copy.textContent="COPY",1500);
+   }catch(e){copy.textContent="COPY FAILED"}
+   setTimeout(()=>copy.textContent="COPY",1300);
   };
-
-  actions.appendChild(copy);
+  actions.append(copy);
  }
 
  wrap.append(lab,val,actions);
- fields.appendChild(wrap);
+ $("fields").append(wrap);
 }
 
-function showDetails(x){
- fields.innerHTML="";
- details.style.display="block";
+function addKeyPair(k,index){
+ const p=k.split(":");
+ if(p.length!==2)return;
 
- document.getElementById("channelTitle").textContent=
- x.n+" | ID: "+x.i;
+ const box=document.createElement("div");
+ box.className="pair";
+
+ const heading=document.createElement("div");
+ heading.className="pair-title";
+ heading.textContent="KEY PAIR "+(index+1);
+ box.append(heading);
+
+ $("fields").append(box);
+
+ const old=$("fields");
+ const previous=old.lastElementChild;
+ const temp=document.createElement("div");
+ temp.append(previous);
+
+ // Individual KID and key fields, with independent copy/reveal.
+ const kid=document.createElement("div");
+ kid.className="field";
+ const key=document.createElement("div");
+ key.className="field";
+
+ function makePairField(parent,label,value){
+  const l=document.createElement("label");
+  l.textContent=label;
+  const v=document.createElement("div");
+  v.className="value";
+  v.textContent="••••••••••••";
+  let shown=false;
+
+  const a=document.createElement("div");
+  a.className="actions";
+
+  const reveal=document.createElement("button");
+  reveal.className="secondary";
+  reveal.textContent="REVEAL";
+  reveal.onclick=()=>{
+   shown=!shown;
+   v.textContent=shown?value:"••••••••••••";
+   reveal.textContent=shown?"HIDE":"REVEAL";
+  };
+
+  const copy=document.createElement("button");
+  copy.className="secondary";
+  copy.textContent="COPY";
+  copy.onclick=async()=>{
+   try{
+    await navigator.clipboard.writeText(value);
+    copy.textContent="COPIED ✓";
+   }catch(e){copy.textContent="FAILED"}
+   setTimeout(()=>copy.textContent="COPY",1300);
+  };
+
+  a.append(reveal,copy);
+  parent.append(l,v,a);
+ }
+ makePairField(kid,"KEY ID / KID",p[0]);
+ makePairField(key,"DRM KEY",p[1]);
+ previous.append(kid,key);
+}
+
+function renderDetails(x){
+ current=x;
+ $("fields").innerHTML="";
+ $("channelTitle").textContent=x.n+" | ID: "+x.i;
 
  addField("CHANNEL NAME",x.n);
  addField("CHANNEL ID",x.i);
+ addField("STREAM URL (MPD)",x.u,true);
 
- addField("STREAM URL",x.u,true);
+ x.k.forEach((k,i)=>addKeyPair(k,i));
 
- addField("KEY ID / KID",
-  x.k.map(k=>k.split(":")[0]).join("\n"),true);
+ addField("HDNEA TOKEN",liveToken,true);
 
- addField("DRM KEY",
-  x.k.map(k=>k.split(":")[1]).join("\n"),true);
+ const refresh=document.createElement("button");
+ refresh.className="secondary";
+ refresh.textContent="↻ REFRESH TOKEN";
+ refresh.onclick=refreshToken;
+ $("fields").append(refresh);
 
- addField("COOKIE",COOKIE,true);
- addField("USER AGENT",UA);
- addField("REFERER",REFERER);
-
- addField("HDNEA TOKEN",TOKEN,true);
-
- details.scrollIntoView({
-  behavior:"smooth",
-  block:"start"
- });
+ $("details").style.display="block";
+ $("details").scrollIntoView({behavior:"smooth",block:"start"});
 }
 
 function closeDetails(){
- details.style.display="none";
+ $("details").style.display="none";
+ current=null;
+ if(tokenTimer){clearInterval(tokenTimer);tokenTimer=null}
 }
 
 function render(){
- const q=search.value.toLowerCase().trim();
-
+ const q=$("search").value.toLowerCase().trim();
  const filtered=A.filter(x=>
-  x.n.toLowerCase().includes(q)||
-  x.i.toLowerCase().includes(q)
+  x.n.toLowerCase().includes(q)||x.i.toLowerCase().includes(q)
  );
-
- document.getElementById("count").textContent=
- filtered.length+" CHANNELS";
-
- channelsBox.innerHTML="";
+ $("count").textContent=filtered.length+" CHANNELS";
+ $("channels").innerHTML="";
 
  filtered.forEach(x=>{
   const row=document.createElement("div");
   row.className="channel";
-
   const name=document.createElement("div");
   name.className="channelName";
   name.textContent=x.n;
 
   const btn=document.createElement("button");
   btn.textContent="VIEW DETAILS";
-
-  btn.onclick=()=>showDetails(x);
-
+  btn.onclick=async()=>{
+   liveToken="";
+   renderDetails(x);
+   await refreshToken();
+   if(tokenTimer)clearInterval(tokenTimer);
+   tokenTimer=setInterval(()=>{
+    if(current===x)refreshToken();
+   },60000);
+  };
   row.append(name,btn);
-  channelsBox.appendChild(row);
+  $("channels").append(row);
  });
+}
+
+// Read token only from configured, authorized backup sources.
+async function refreshToken(){
+ const btn=[...$("fields").querySelectorAll("button")]
+  .find(b=>b.textContent.includes("REFRESH TOKEN"));
+
+ if(btn){btn.disabled=true;btn.textContent="REFRESHING..."}
+
+ let found="";
+ for(const url of backupUrls){
+  const text=await fetchText(url);
+  if(!text)continue;
+
+  const match=text.match(/__hdnea__=[^'"\s\\}]+/i);
+  if(match){found=match[0];break}
+ }
+
+ if(found)liveToken=found;
+
+ if(current){
+  renderDetailsKeepTimer();
+ }
+
+ if(btn){btn.disabled=false;btn.textContent="↻ REFRESH TOKEN"}
+}
+
+function renderDetailsKeepTimer(){
+ if(!current)return;
+ // Replace just the token field, keeping channel and key fields intact.
+ const all=$("fields").querySelectorAll(".field");
+ const tokenField=all[all.length-1];
+ if(tokenField){
+  const v=tokenField.querySelector(".value");
+  const actions=tokenField.querySelector(".actions");
+  if(v&&actions){
+   v.textContent=liveToken?"••••••••••••••":"Not available";
+   actions.innerHTML="";
+   if(liveToken){
+    let shown=false;
+    const reveal=document.createElement("button");
+    reveal.className="secondary";
+    reveal.textContent="REVEAL";
+    reveal.onclick=()=>{
+     shown=!shown;
+     v.textContent=shown?liveToken:"••••••••••••••";
+     reveal.textContent=shown?"HIDE":"REVEAL";
+    };
+    const copy=document.createElement("button");
+    copy.className="secondary";
+    copy.textContent="COPY";
+    copy.onclick=async()=>{
+     try{
+      await navigator.clipboard.writeText(liveToken);
+      copy.textContent="COPIED ✓";
+     }catch(e){copy.textContent="FAILED"}
+     setTimeout(()=>copy.textContent="COPY",1300);
+    };
+    actions.append(reveal,copy);
+   }
+  }
+ }
 }
 
 async function loadChannels(){
  try{
-  message.textContent="Loading MKS SPORTS channels...";
+  const raw=await fetchText(MASTER);
+  if(!raw)throw Error("Master JSON unavailable");
 
-  const masterText=await fetchText(MASTER);
-  if(!masterText)throw new Error("Master JSON unavailable");
+  const master=JSON.parse(raw);
+  const playlist=await fetchText(master.mb||"");
 
-  const master=JSON.parse(masterText);
+  backupUrls=Object.keys(master)
+   .filter(k=>/^mb\d+$/i.test(k))
+   .map(k=>master[k])
+   .filter(x=>typeof x==="string"&&x.length);
 
-  const data=await fetchText(master.mb||"");
+  // Also inspect the main configured source for a token.
+  if(master.mb)backupUrls.unshift(master.mb);
 
-  // Read available backup token information.
-  for(const key of Object.keys(master)){
-   if(/^mb\d+$/i.test(key)){
-    const backup=await fetchText(master[key]);
-    const match=backup.match(/__hdnea__=[^'"\s\\}]+/i);
-    if(match){
-     TOKEN=match[0];
-     break;
-    }
-   }
-  }
-
-  if(data.includes("#EXTINF")){
-   data.split("#EXTINF").slice(1).forEach((z,i)=>{
-    const u=z.match(
-     /https?:\/\/[^\s|]+(?:\.mpd|\.m3u8)[^\s|]*/i
-    );
-
+  if(playlist.includes("#EXTINF")){
+   playlist.split("#EXTINF").slice(1).forEach((z,i)=>{
+    const u=z.match(/https?:\/\/[^\s|]+(?:\.mpd|\.m3u8)[^\s|]*/i);
     const km=z.match(/license_key=([a-f0-9:,]+)/i);
-    const keys=[];
-
+    let keys=[];
     if(km){
      km[1].split(",").forEach(y=>{
       const k=normalizeKey(...y.split(":"));
       if(k&&!keys.includes(k))keys.push(k);
      });
     }
-
-    if(u){
-     A.push({
-      i:(z.match(/tvg-id="([^"]+)"/i)||[])[1]||String(i),
-      n:z.split("\n")[0].split(",").pop().trim(),
-      u:u[0],
-      k:keys
-     });
-    }
+    if(u)A.push({
+     i:(z.match(/tvg-id="([^"]+)"/i)||[])[1]||String(i),
+     n:z.split("\n")[0].split(",").pop().trim(),
+     u:u[0],k:keys
+    });
    });
-
   }else{
-   const json=JSON.parse(data||"[]");
-   const arr=Array.isArray(json)?
-    json:json.channels||json.data||[];
-
-   arr.forEach(o=>{
+   const j=JSON.parse(playlist||"[]");
+   (Array.isArray(j)?j:j.channels||j.data||[]).forEach(o=>{
     const u=o.stream_url||o.url||o.link||o.final_url;
-
-    if(u){
-     A.push({
-      i:String(o.id||""),
-      n:o.name||o.title||String(o.id||"Unknown"),
-      u,
-      k:getKeys(o)
-     });
-    }
+    if(u)A.push({
+     i:String(o.id||""),
+     n:o.name||o.title||String(o.id||""),
+     u,k:getKeys(o)
+    });
    });
   }
 
   render();
-  message.textContent=A.length?
+  $("message").textContent=A.length?
    "MKS SPORTS | "+A.length+" CHANNELS LOADED":
    "No channels found.";
 
  }catch(e){
   console.error(e);
-  message.textContent="Loading Error: "+e.message;
+  $("message").textContent="Loading Error: "+e.message;
  }
 }
 
-search.addEventListener("input",render);
-
+$("search").addEventListener("input",render);
 loadChannels();
 </script>
-
 </body>
 </html>
