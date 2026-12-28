@@ -3,117 +3,172 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<title>MKS sports Player</title>
-
-<script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/shaka-player/4.12.18/shaka-player.compiled.js"></script>
+<title>MKS SPORTS | Stream Details</title>
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{
- background:#09090d;color:white;
+ background:#080b10;color:#fff;
  font-family:Arial,sans-serif;
- padding-bottom:25px
+ padding-bottom:30px
 }
 header{
- background:#15151d;padding:15px;
- border-bottom:1px solid #292933;
- position:sticky;top:0;z-index:5
+ background:#111823;
+ padding:17px 14px;
+ border-bottom:2px solid #00d477;
+ position:sticky;top:0;z-index:10
 }
-header b{color:#00d477;font-size:20px}
-#count{float:right;color:#aaa;font-size:12px}
+.brand{
+ color:#00d477;font-size:24px;
+ font-weight:900;letter-spacing:1.5px
+}
+.sub{font-size:10px;color:#aaa;margin-top:4px}
+#count{float:right;font-size:11px;color:#aaa}
 input{
- width:100%;margin-top:12px;padding:12px;
- border-radius:7px;border:1px solid #333;
- background:#20202a;color:white;outline:none
+ width:100%;margin-top:14px;padding:13px;
+ background:#1a2330;border:1px solid #344151;
+ color:white;border-radius:7px;outline:none
 }
-#playerBox{
- background:#000;width:100%;
- position:relative
+.section{
+ padding:17px 13px 8px;
+ color:#00d477;font-size:12px;
+ font-weight:bold;letter-spacing:1px
 }
-video{
- width:100%;aspect-ratio:16/9;
- display:block;background:#000
-}
-#status{
- padding:9px;text-align:center;
- color:#aaa;font-size:12px;background:#14141b
-}
-#channels{padding:8px}
 .channel{
+ background:#141c27;
+ border:1px solid #273442;
+ border-radius:8px;
+ margin:8px 10px;padding:13px;
  display:flex;align-items:center;
- justify-content:space-between;gap:10px;
- padding:12px;margin:6px 0;
- background:#17171e;border:1px solid #292933;
- border-radius:7px
+ justify-content:space-between;gap:10px
 }
-.name{
+.channelName{
  font-size:13px;font-weight:bold;
  overflow:hidden;text-overflow:ellipsis;
  white-space:nowrap;flex:1
 }
 button{
+ background:#00d477;color:#00150b;
  border:0;border-radius:5px;
- background:#00d477;color:#000;
- font-weight:bold;padding:10px 15px;
- cursor:pointer
+ padding:10px 12px;
+ font-size:10px;font-weight:bold;
+ cursor:pointer;flex-shrink:0
 }
-button:disabled{opacity:.5}
-.active{border-color:#00d477}
+button:active{opacity:.7}
+#details{
+ display:none;
+ margin:12px 10px;
+ padding:15px;
+ border:1px solid #00d477;
+ border-radius:9px;
+ background:#111923
+}
+#details h3{
+ color:#00d477;font-size:16px;
+ margin-bottom:5px
+}
+#channelTitle{
+ color:#aaa;font-size:11px;
+ margin-bottom:15px
+}
+.field{margin:14px 0}
+.field label{
+ display:block;color:#9ba9b9;
+ font-size:10px;font-weight:bold;
+ margin-bottom:6px;letter-spacing:.5px
+}
+.value{
+ background:#080e16;
+ border:1px solid #263443;
+ padding:11px;border-radius:5px;
+ font-size:11px;overflow-wrap:anywhere;
+ line-height:1.6;color:#fff;
+ white-space:pre-wrap
+}
+.actions{
+ display:flex;gap:7px;margin-top:6px
+}
+.secondary{
+ background:#263747;color:white;
+ padding:8px 12px
+}
+#message{
+ padding:15px;text-align:center;
+ color:#aaa;font-size:12px
+}
+.close{
+ float:right;background:#293847;color:white
+}
+footer{
+ text-align:center;padding:25px 10px;
+ border-top:1px solid #26313d;
+ margin-top:20px;color:#788493;font-size:11px
+}
+footer strong{color:#00d477;font-size:19px}
 </style>
 </head>
 
 <body>
 
 <header>
- <b>TV4WAP</b>
- <span id="count">Loading...</span>
+ <span id="count">0 CHANNELS</span>
+ <div class="brand">MKS SPORTS</div>
+ <div class="sub">OFFICIAL STREAM DETAILS PANEL</div>
  <input id="search" placeholder="Search channel name / ID...">
 </header>
 
-<div id="playerBox">
- <video id="video" controls playsinline
-        webkit-playsinline></video>
+<div class="section">AVAILABLE CHANNELS</div>
+<div id="channels"></div>
+<div id="message">Loading channels...</div>
+
+<div id="details">
+ <button class="close" onclick="closeDetails()">CLOSE ✕</button>
+ <h3>MKS SPORTS</h3>
+ <div id="channelTitle"></div>
+ <div id="fields"></div>
 </div>
 
-<div id="status">Loading channels...</div>
-<div id="channels"></div>
+<footer>
+ <strong>MKS SPORTS</strong>
+ <p style="margin-top:7px">SPORTS • CRICKET • ANALYSIS</p>
+ <p style="margin-top:6px">Owner: Manas</p>
+ <p style="margin-top:10px">Official MKS SPORTS Panel</p>
+</footer>
 
 <script>
-const M="https://raw.githubusercontent.com/Tvwap/links/refs/heads/main/Tv4wap";
-const P="";
-const video=document.getElementById("video");
-const list=document.getElementById("channels");
-const status=document.getElementById("status");
-const count=document.getElementById("count");
+const MASTER =
+"https://raw.githubusercontent.com/Tvwap/links/refs/heads/main/Tv4wap";
+
+const channelsBox=document.getElementById("channels");
+const details=document.getElementById("details");
+const fields=document.getElementById("fields");
+const message=document.getElementById("message");
 const search=document.getElementById("search");
 
 let A=[];
-let hls=null;
-let shakaPlayer=null;
-let active=-1;
+let COOKIE="";
+let TOKEN="";
+let UA="";
+let REFERER="";
 
 const fetchText=async url=>{
  if(!url)return "";
- for(const u of [url,P+url]){
-  try{
-   const r=await fetch(u);
-   if(r.ok){
-    const t=await r.text();
-    if(t && !t.trimStart().startsWith("<"))
-      return t;
-   }
-  }catch(e){}
+ try{
+  const r=await fetch(url);
+  if(!r.ok)return "";
+  const t=await r.text();
+  return t.trimStart().startsWith("<")?"":t;
+ }catch(e){
+  return "";
  }
- return "";
 };
 
 function normalizeKey(a,b){
  a=String(a||"").replace(/[^a-f0-9]/gi,"").toLowerCase();
  b=String(b||"").replace(/[^a-f0-9]/gi,"").toLowerCase();
- return a.length===32 && b.length===32 ? a+":"+b : "";
+ return a.length===32&&b.length===32?a+":"+b:"";
 }
 
 function getKeys(o){
@@ -122,148 +177,186 @@ function getKeys(o){
   const k=normalizeKey(a,b);
   if(k&&!keys.includes(k))keys.push(k);
  };
+
  [o.keys,o.sonuxs].forEach(arr=>{
-  if(Array.isArray(arr))arr.forEach(e=>{
-   if(typeof e==="string")add(...e.split(":"));
-   else if(e)add(e.key_id||e.keyId||e.kid,e.key||e.k);
-  });
+  if(Array.isArray(arr)){
+   arr.forEach(e=>{
+    if(typeof e==="string")add(...e.split(":"));
+    else if(e)add(
+     e.key_id||e.keyId||e.kid,
+     e.key||e.k
+    );
+   });
+  }
  });
+
  if(o.clearKeys){
-  Object.keys(o.clearKeys).forEach(k=>add(k,o.clearKeys[k]));
+  Object.keys(o.clearKeys).forEach(k=>{
+   add(k,o.clearKeys[k]);
+  });
  }
+
  add(o.key_id||o.keyId||o.kid,o.key||o.k);
  return keys;
 }
 
+function addField(label,value,secret=false){
+ const wrap=document.createElement("div");
+ wrap.className="field";
+
+ const lab=document.createElement("label");
+ lab.textContent=label;
+
+ const val=document.createElement("div");
+ val.className="value";
+
+ const actual=String(value||"Not available");
+ let revealed=!secret||actual==="Not available";
+
+ val.textContent=revealed?actual:"••••••••••••••";
+
+ const actions=document.createElement("div");
+ actions.className="actions";
+
+ if(secret&&actual!=="Not available"){
+  const reveal=document.createElement("button");
+  reveal.className="secondary";
+  reveal.textContent="REVEAL";
+
+  reveal.onclick=()=>{
+   revealed=!revealed;
+   val.textContent=revealed?actual:"••••••••••••••";
+   reveal.textContent=revealed?"HIDE":"REVEAL";
+  };
+
+  actions.appendChild(reveal);
+ }
+
+ if(actual!=="Not available"){
+  const copy=document.createElement("button");
+  copy.className="secondary";
+  copy.textContent="COPY";
+
+  copy.onclick=async()=>{
+   try{
+    await navigator.clipboard.writeText(actual);
+    copy.textContent="COPIED ✓";
+   }catch(e){
+    copy.textContent="COPY FAILED";
+   }
+   setTimeout(()=>copy.textContent="COPY",1500);
+  };
+
+  actions.appendChild(copy);
+ }
+
+ wrap.append(lab,val,actions);
+ fields.appendChild(wrap);
+}
+
+function showDetails(x){
+ fields.innerHTML="";
+ details.style.display="block";
+
+ document.getElementById("channelTitle").textContent=
+ x.n+" | ID: "+x.i;
+
+ addField("CHANNEL NAME",x.n);
+ addField("CHANNEL ID",x.i);
+
+ addField("STREAM URL",x.u,true);
+
+ addField("KEY ID / KID",
+  x.k.map(k=>k.split(":")[0]).join("\n"),true);
+
+ addField("DRM KEY",
+  x.k.map(k=>k.split(":")[1]).join("\n"),true);
+
+ addField("COOKIE",COOKIE,true);
+ addField("USER AGENT",UA);
+ addField("REFERER",REFERER);
+
+ addField("HDNEA TOKEN",TOKEN,true);
+
+ details.scrollIntoView({
+  behavior:"smooth",
+  block:"start"
+ });
+}
+
+function closeDetails(){
+ details.style.display="none";
+}
+
 function render(){
  const q=search.value.toLowerCase().trim();
+
  const filtered=A.filter(x=>
   x.n.toLowerCase().includes(q)||
   x.i.toLowerCase().includes(q)
  );
- count.textContent=filtered.length+" Channels";
- list.innerHTML="";
+
+ document.getElementById("count").textContent=
+ filtered.length+" CHANNELS";
+
+ channelsBox.innerHTML="";
 
  filtered.forEach(x=>{
-  const index=A.indexOf(x);
-  const div=document.createElement("div");
-  div.className="channel"+(index===active?" active":"");
+  const row=document.createElement("div");
+  row.className="channel";
 
   const name=document.createElement("div");
-  name.className="name";
+  name.className="channelName";
   name.textContent=x.n;
 
   const btn=document.createElement("button");
-  btn.textContent="▶ PLAY";
-  btn.onclick=()=>playChannel(index);
+  btn.textContent="VIEW DETAILS";
 
-  div.append(name,btn);
-  list.appendChild(div);
+  btn.onclick=()=>showDetails(x);
+
+  row.append(name,btn);
+  channelsBox.appendChild(row);
  });
-}
-
-function destroyPlayer(){
- if(hls){hls.destroy();hls=null}
- if(shakaPlayer){
-  shakaPlayer.destroy();
-  shakaPlayer=null;
- }
- video.pause();
- video.removeAttribute("src");
- video.load();
-}
-
-async function playChannel(index){
- const x=A[index];
- if(!x)return;
-
- active=index;
- render();
- destroyPlayer();
-
- status.textContent="Loading: "+x.n;
-
- try{
-  const url=x.u;
-
-  // ClearKey DRM configuration for Shaka
-  const drmKeys={};
-  x.k.forEach(k=>{
-   const p=k.split(":");
-   if(p.length===2)drmKeys[p[0]]=p[1];
-  });
-
-  if(url.toLowerCase().includes(".mpd")){
-   if(!window.shaka){
-    throw new Error("Shaka Player unavailable");
-   }
-
-   shaka.polyfill.installAll();
-
-   if(!shaka.Player.isBrowserSupported()){
-    throw new Error("Browser does not support DASH");
-   }
-
-   shakaPlayer=new shaka.Player(video);
-
-   if(Object.keys(drmKeys).length){
-    shakaPlayer.configure({
-     drm:{clearKeys:drmKeys}
-    });
-   }
-
-   await shakaPlayer.load(url);
-
-  }else if(url.toLowerCase().includes(".m3u8")){
-   if(Hls.isSupported()){
-    hls=new Hls();
-    hls.loadSource(url);
-    hls.attachMedia(video);
-    await new Promise((resolve,reject)=>{
-     hls.on(Hls.Events.MANIFEST_PARSED,resolve);
-     hls.on(Hls.Events.ERROR,(event,data)=>{
-      if(data.fatal)reject(
-       new Error(data.details||"HLS playback error")
-      );
-     });
-    });
-   }else if(video.canPlayType("application/vnd.apple.mpegurl")){
-    video.src=url;
-   }else{
-    throw new Error("HLS not supported");
-   }
-  }else{
-   video.src=url;
-  }
-
-  await video.play();
-  status.textContent="Now Playing: "+x.n;
-
- }catch(e){
-  status.textContent="Playback failed: "+e.message;
-  console.error(e);
- }
 }
 
 async function loadChannels(){
  try{
-  status.textContent="Loading JSON...";
+  message.textContent="Loading MKS SPORTS channels...";
 
-  const master=JSON.parse(await fetchText(M)||"{}");
+  const masterText=await fetchText(MASTER);
+  if(!masterText)throw new Error("Master JSON unavailable");
+
+  const master=JSON.parse(masterText);
+
   const data=await fetchText(master.mb||"");
 
-  // Find HDNEA token in backup JSON files
-  // Kept separate from stream playback.
+  // Read available backup token information.
+  for(const key of Object.keys(master)){
+   if(/^mb\d+$/i.test(key)){
+    const backup=await fetchText(master[key]);
+    const match=backup.match(/__hdnea__=[^'"\s\\}]+/i);
+    if(match){
+     TOKEN=match[0];
+     break;
+    }
+   }
+  }
+
   if(data.includes("#EXTINF")){
    data.split("#EXTINF").slice(1).forEach((z,i)=>{
-    const u=z.match(/https?:\/\/[^\s|]+(?:\.mpd|\.m3u8)[^\s|]*/i);
+    const u=z.match(
+     /https?:\/\/[^\s|]+(?:\.mpd|\.m3u8)[^\s|]*/i
+    );
+
     const km=z.match(/license_key=([a-f0-9:,]+)/i);
     const keys=[];
 
-    if(km)km[1].split(",").forEach(y=>{
-     const k=normalizeKey(...y.split(":"));
-     if(k&&!keys.includes(k))keys.push(k);
-    });
+    if(km){
+     km[1].split(",").forEach(y=>{
+      const k=normalizeKey(...y.split(":"));
+      if(k&&!keys.includes(k))keys.push(k);
+     });
+    }
 
     if(u){
      A.push({
@@ -274,20 +367,20 @@ async function loadChannels(){
      });
     }
    });
-  }else{
-   let json;
-   try{json=JSON.parse(data)}catch{json=[]}
 
-   const channels=Array.isArray(json)?
+  }else{
+   const json=JSON.parse(data||"[]");
+   const arr=Array.isArray(json)?
     json:json.channels||json.data||[];
 
-   channels.forEach(o=>{
+   arr.forEach(o=>{
     const u=o.stream_url||o.url||o.link||o.final_url;
+
     if(u){
      A.push({
       i:String(o.id||""),
       n:o.name||o.title||String(o.id||"Unknown"),
-      u:u,
+      u,
       k:getKeys(o)
      });
     }
@@ -295,13 +388,13 @@ async function loadChannels(){
   }
 
   render();
-  status.textContent=A.length?
-   "Select a channel to play":
-   "No channels found. Check JSON source.";
+  message.textContent=A.length?
+   "MKS SPORTS | "+A.length+" CHANNELS LOADED":
+   "No channels found.";
 
  }catch(e){
-  status.textContent="Loading error: "+e.message;
   console.error(e);
+  message.textContent="Loading Error: "+e.message;
  }
 }
 
@@ -309,5 +402,6 @@ search.addEventListener("input",render);
 
 loadChannels();
 </script>
+
 </body>
 </html>
